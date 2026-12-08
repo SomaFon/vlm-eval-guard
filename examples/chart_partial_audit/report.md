@@ -2,10 +2,10 @@
 
 ## Alignment and configuration
 
-Aligned **500** of **500** unique IDs. Input rows: {'base': 500, 'candidate': 500, 'repeat': 500}.
+Aligned **500** of **500** unique IDs. Input rows: `base=500, candidate=500, repeat=500`.
 
-- **meta.batch_config** {&quot;base&quot;: &quot;standalone-500&quot;, &quot;candidate&quot;: &quot;full-1948&quot;, &quot;repeat&quot;: &quot;full-1948&quot;} on 500 aligned items.
-- **meta.model** {&quot;base&quot;: &quot;adapter-B&quot;, &quot;candidate&quot;: &quot;adapter-A&quot;, &quot;repeat&quot;: &quot;adapter-B&quot;} on 500 aligned items.
+- **meta.batch_config** `{"base": "standalone-500", "candidate": "full-1948", "repeat": "full-1948"}` on 500 aligned items.
+- **meta.model** `{"base": "adapter-B", "candidate": "adapter-A", "repeat": "adapter-B"}` on 500 aligned items.
 
 ## Paired scores
 
@@ -16,7 +16,7 @@ Aligned **500** of **500** unique IDs. Input rows: {'base': 500, 'candidate': 50
 
 Percentile intervals use 5000 paired group draws, seed 42. A rescue crosses from partial or zero credit to full credit.
 
-**Overlapping score flips (7)** chart-023, chart-037, chart-173, chart-207, chart-211, chart-238, chart-488
+**Overlapping score flips (7)**: `chart-023`, `chart-037`, `chart-173`, `chart-207`, `chart-211`, `chart-238`, `chart-488`
 One rerun gives a single observed comparison. Estimating run-to-run variability requires repeated runs.
 
 ### Largest full-credit transitions · candidate

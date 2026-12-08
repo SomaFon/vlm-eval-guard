@@ -25,7 +25,9 @@
           "base": "gui-base",
           "candidate": "gui-cand"
         },
-        "ids": [
+        "count": 12,
+        "all_aligned": true,
+        "sample_ids": [
           "click-01",
           "click-02",
           "click-03",

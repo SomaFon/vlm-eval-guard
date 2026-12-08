@@ -1,5 +1,8 @@
 # vlm-eval-guard
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Compare scored prediction logs from two model runs on CPU. Review paired score changes, bootstrap uncertainty by image or document, and inspect the IDs that improved or regressed. Add a rerun of the baseline to see which changes also occurred without a change of weights.
 
 ## Install and run
@@ -44,6 +47,8 @@ Supply one UTF-8 JSON object per line. A scored row can be as short as `{"id":"i
 5. **Check exact overlap.** Shared identifiers and SHA-256 digests are counted separately. This check covers exact matches only. Re-encoded images and near duplicates require a separate method.
 
 An illustrative score transition from `0.25` to `0.75` increases the improved count and leaves the rescue count unchanged. A transition from `0.75` to `1` increases both. The [chart report](examples/chart_partial_audit/report.md) and [GUI report](examples/gui_binary_audit/report.md) show the complete output.
+
+In the JSON summary, metadata differences that affect every aligned item include `count`, `all_aligned: true`, and up to `--top-k` example IDs in `sample_ids`. Differences affecting a subset list the affected `ids`.
 
 | Chart example | Items | Δ percentage points [95% CI] | Rescued / regressed | Text changes |
 |---|---:|---:|---:|---:|

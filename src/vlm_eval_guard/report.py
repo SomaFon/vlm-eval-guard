@@ -2,6 +2,7 @@
 
 import html
 import json
+import re
 
 
 def fmt(x):
@@ -18,14 +19,22 @@ def safe(v):
     )
 
 
+def code_span(text):
+    fence = "`" * (1 + max(map(len, re.findall(r"`+", text)), default=0))
+    if text.startswith(("`", " ")) or text.endswith(("`", " ")):
+        text = f" {text} "
+    return f"{fence}{text}{fence}"
+
+
 def markdown(s):
     a = s["alignment"]
+    row_counts = ", ".join(f"{name}={count}" for name, count in a["rows"].items())
     lines = [
         "# Paired evaluation audit",
         "",
         "## Alignment and configuration",
         "",
-        f"Aligned **{a['aligned']}** of **{a['union']}** unique IDs. Input rows: {a['rows']}.",
+        f"Aligned **{a['aligned']}** of **{a['union']}** unique IDs. Input rows: {code_span(row_counts)}.",
         "",
     ]
     for key in ("duplicates", "missing", "group_conflicts", "label_conflicts", "sha256_conflicts"):
@@ -36,9 +45,9 @@ def markdown(s):
             )
     for record in a["meta_differences"]:
         values = json.dumps(record["values"], ensure_ascii=False, sort_keys=True)
+        count = record["count"] if "count" in record else len(record["ids"])
         lines.append(
-            f"- **meta.{safe(record['field'])}** {safe(values)} "
-            f"on {len(record['ids'])} aligned items."
+            f"- **meta.{safe(record['field'])}** {code_span(values)} on {count} aligned items."
         )
     if len(lines) == 6:
         lines.append("No alignment or metadata differences were found.")
@@ -73,8 +82,8 @@ def markdown(s):
     if "unstable_overlap" in s:
         lines += [
             "",
-            f"**Overlapping score flips ({len(s['unstable_overlap'])})** "
-            + (", ".join(map(safe, s["unstable_overlap"])) or "none"),
+            f"**Overlapping score flips ({len(s['unstable_overlap'])})**: "
+            + (", ".join(map(code_span, s["unstable_overlap"])) or "none"),
             "One rerun gives a single observed comparison. Estimating run-to-run variability requires repeated runs.",
         ]
     for name, v in s["comparisons"].items():

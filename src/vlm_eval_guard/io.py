@@ -85,7 +85,7 @@ def read_run(path):
     return Run(rows, {i: n for i, n in counts.items() if n > 1}, counts.total())
 
 
-def align(runs):
+def align(runs, top_k=15):
     ids = set.union(*(set(run.rows) for run in runs.values()))
     missing = {name: sorted(ids - run.rows.keys()) for name, run in runs.items()}
     duplicates = {name: run.duplicates for name, run in runs.items()}
@@ -120,6 +120,20 @@ def align(runs):
                 or len({json.dumps(x, sort_keys=True) for x in values.values()}) > 1
             ):
                 meta[field, enc].append(i)
+    meta_differences = []
+    for (field, encoded_values), matches in meta.items():
+        all_aligned = len(matches) == len(clean)
+        record = dict(
+            field=field,
+            values=json.loads(encoded_values),
+            count=len(matches),
+            all_aligned=all_aligned,
+        )
+        if all_aligned:
+            record["sample_ids"] = matches[:top_k]
+        else:
+            record["ids"] = matches
+        meta_differences.append(record)
     return clean, dict(
         rows={k: v.n_rows for k, v in runs.items()},
         union=len(ids),
@@ -129,5 +143,5 @@ def align(runs):
         group_conflicts=conflicts,
         label_conflicts=label_conflicts,
         sha256_conflicts=hash_conflicts,
-        meta_differences=[dict(field=k, values=json.loads(s), ids=v) for (k, s), v in meta.items()],
+        meta_differences=meta_differences,
     )

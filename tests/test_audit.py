@@ -71,8 +71,54 @@ def test_alignment_excludes_ambiguous_rows_and_reports_meta(tmp_path):
     assert info["group_conflicts"] == {"bad": {"base": "one", "candidate": "two"}}
     assert "label" in info["label_conflicts"]
     assert info["meta_differences"] == [
-        {"field": "model", "values": {"base": "base", "candidate": "updated"}, "ids": ["1"]}
+        {
+            "field": "model",
+            "values": {"base": "base", "candidate": "updated"},
+            "count": 1,
+            "all_aligned": True,
+            "sample_ids": ["1"],
+        }
     ]
+
+
+@pytest.mark.parametrize("top_k", [0, 1])
+def test_cli_bounds_full_metadata_diffs_and_keeps_partial_ids(tmp_path, top_k):
+    base_meta = {"model": "<base>&", "batch_config": "common"}
+    base = write(tmp_path / "base", [row(i, meta=base_meta) for i in ("c", "b", "a")])
+    candidate = write(
+        tmp_path / "candidate",
+        [
+            row(i, 1, meta={"model": "`updated`", "batch_config": batch})
+            for i, batch in [("b", "changed"), ("c", "common"), ("a", "changed")]
+        ],
+    )
+    out, js = tmp_path / "report.md", tmp_path / "summary.json"
+    assert main(
+        [
+            "audit", str(base), str(candidate), "--top-k", str(top_k),
+            "--n-boot", "10", "--out", str(out), "--json-out", str(js),
+        ]
+    ) == 0
+    records = json.loads(js.read_text(encoding="utf8"))["alignment"]["meta_differences"]
+    by_field = {r["field"]: r for r in records}
+    assert by_field["model"] == {
+        "field": "model",
+        "values": {"base": "<base>&", "candidate": "`updated`"},
+        "count": 3,
+        "all_aligned": True,
+        "sample_ids": ["a"][:top_k],
+    }
+    assert by_field["batch_config"] == {
+        "field": "batch_config",
+        "values": {"base": "common", "candidate": "changed"},
+        "count": 2,
+        "all_aligned": False,
+        "ids": ["a", "b"],
+    }
+    report = out.read_text(encoding="utf8")
+    assert "Input rows: `base=3, candidate=3`." in report
+    assert '``{"base": "<base>&", "candidate": "`updated`"}`` on 3 aligned items.' in report
+    assert "&quot;" not in report
 
 
 @pytest.mark.parametrize(
@@ -190,7 +236,9 @@ def test_cli_repeat_overlap_and_exact_leakage(tmp_path):
     assert s["health"]["base"]["truncated"] == {"observed": 1, "count": 1}
     assert s["leakage"]["unique_sha256_matches"] == s["leakage"]["unique_group_matches"] == 1
     assert s["leakage"]["item_ids"] == ["x", "y"]
-    assert "1 shared group identifiers, 1 shared SHA-256 digests" in out.read_text(encoding="utf8")
+    report = out.read_text(encoding="utf8")
+    assert "1 shared group identifiers, 1 shared SHA-256 digests" in report
+    assert "**Overlapping score flips (1)**: `x`" in report
 
 
 def test_empty_intersection_reports_and_returns_nonzero(tmp_path):

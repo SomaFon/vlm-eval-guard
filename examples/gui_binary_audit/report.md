@@ -2,9 +2,9 @@
 
 ## Alignment and configuration
 
-Aligned **12** of **12** unique IDs. Input rows: {'base': 12, 'candidate': 12}.
+Aligned **12** of **12** unique IDs. Input rows: `base=12, candidate=12`.
 
-- **meta.model** {&quot;base&quot;: &quot;gui-base&quot;, &quot;candidate&quot;: &quot;gui-cand&quot;} on 12 aligned items.
+- **meta.model** `{"base": "gui-base", "candidate": "gui-cand"}` on 12 aligned items.
 
 ## Paired scores
 

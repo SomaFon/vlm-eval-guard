@@ -15,7 +15,7 @@ def audit(args):
     if args.repeat:
         files["repeat"] = args.repeat
     runs = {k: read_run(p) for k, p in files.items()}
-    ids, alignment = align(runs)
+    ids, alignment = align(runs, top_k=args.top_k)
     result = dict(schema_version=1, alignment=alignment, n_boot=args.n_boot, seed=args.seed)
     if not ids:
         return result
