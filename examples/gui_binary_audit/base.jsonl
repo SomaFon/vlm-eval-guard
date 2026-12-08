@@ -1,0 +1,12 @@
+{"id":"click-01","group_id":"screen-01","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-02","group_id":"screen-01","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-03","group_id":"screen-02","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-04","group_id":"screen-02","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-05","group_id":"screen-03","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-06","group_id":"screen-03","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-07","group_id":"screen-04","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-08","group_id":"screen-04","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-09","group_id":"screen-05","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-10","group_id":"screen-05","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-11","group_id":"screen-06","score":0,"meta":{"model":"gui-base","grader":"point-in-box"}}
+{"id":"click-12","group_id":"screen-06","score":1,"meta":{"model":"gui-base","grader":"point-in-box"}}

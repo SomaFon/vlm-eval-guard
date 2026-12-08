@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[dev]"
+      - run: ruff check .
+      - run: python -m pytest -q
+      - run: >-
+          vlm-eval-guard audit examples/gui_binary_audit/base.jsonl
+          examples/gui_binary_audit/cand.jsonl --out "$RUNNER_TEMP/gui.md"
+      - run: >-
+          vlm-eval-guard audit examples/chart_partial_audit/base.jsonl
+          examples/chart_partial_audit/cand.jsonl
+          --repeat examples/chart_partial_audit/base_rerun.jsonl
+          --cal-ids examples/chart_partial_audit/cal_ids.txt
+          --out "$RUNNER_TEMP/chart.md" --json-out "$RUNNER_TEMP/chart.json"

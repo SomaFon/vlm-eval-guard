@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "alignment": {
+    "rows": {
+      "base": 12,
+      "candidate": 12
+    },
+    "union": 12,
+    "aligned": 12,
+    "missing": {
+      "base": [],
+      "candidate": []
+    },
+    "duplicates": {
+      "base": {},
+      "candidate": {}
+    },
+    "group_conflicts": {},
+    "label_conflicts": {},
+    "sha256_conflicts": {},
+    "meta_differences": [
+      {
+        "field": "model",
+        "values": {
+          "base": "gui-base",
+          "candidate": "gui-cand"
+        },
+        "ids": [
+          "click-01",
+          "click-02",
+          "click-03",
+          "click-04",
+          "click-05",
+          "click-06",
+          "click-07",
+          "click-08",
+          "click-09",
+          "click-10",
+          "click-11",
+          "click-12"
+        ]
+      }
+    ]
+  },
+  "n_boot": 5000,
+  "seed": 42,
+  "comparisons": {
+    "candidate": {
+      "n": 12,
+      "groups": 6,
+      "base_mean": 0.5,
+      "other_mean": 0.6666666666666666,
+      "delta": 0.16666666666666666,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "improved": 4,
+      "decreased": 2,
+      "score_flips": 6,
+      "rescues": 4,
+      "regressions": 2,
+      "top_rescues": [
+        {
+          "id": "click-02",
+          "group_id": "screen-01",
+          "base": 0.0,
+          "other": 1.0,
+          "delta": 1.0
+        },
+        {
+          "id": "click-04",
+          "group_id": "screen-02",
+          "base": 0.0,
+          "other": 1.0,
+          "delta": 1.0
+        },
+        {
+          "id": "click-07",
+          "group_id": "screen-04",
+          "base": 0.0,
+          "other": 1.0,
+          "delta": 1.0
+        },
+        {
+          "id": "click-11",
+          "group_id": "screen-06",
+          "base": 0.0,
+          "other": 1.0,
+          "delta": 1.0
+        }
+      ],
+      "top_regressions": [
+        {
+          "id": "click-03",
+          "group_id": "screen-02",
+          "base": 1.0,
+          "other": 0.0,
+          "delta": -1.0
+        },
+        {
+          "id": "click-12",
+          "group_id": "screen-06",
+          "base": 1.0,
+          "other": 0.0,
+          "delta": -1.0
+        }
+      ],
+      "text_pairs": 0,
+      "text_changes": null
+    }
+  },
+  "health": {
+    "base": {},
+    "candidate": {}
+  },
+  "refusal": {}
+}
